@@ -1,6 +1,13 @@
 # OUT OF ORDER!
 a simple little game about a dark monster inside a abandoned arcade game. 
 
+
+
+<img width="1920" height="1080" alt="cover_art" src="https://github.com/user-attachments/assets/eb8681dd-b93d-4891-8d65-fe559e991d5e" />
+
+
+
+
 # story (if it counts as one)
 You're on your way out the arcade and you spot an usual game inside a dark corner. Its dark dusty and full of cobwebs. You get closer to it and the manager walks up to you and tells you its "out of order" you don't really care
 about what he says so you wait until he leaves and you insert a coin and start playing.
