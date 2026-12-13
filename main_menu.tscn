@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://bkdajuqnfxgq3"]
+
+[ext_resource type="FontFile" uid="uid://00xybuukruup" path="res://random asset files/augiepixel.ttf" id="1_06t4h"]
+[ext_resource type="Texture2D" uid="uid://devbfmncscxvs" path="res://PNG_assets/background_v2.png" id="1_fu7sn"]
+[ext_resource type="Script" uid="uid://7fpeoaxcde3i" path="res://main_menu.gd" id="1_glbon"]
+[ext_resource type="Texture2D" uid="uid://c3s1oc0pykjo" path="res://PNG_assets/background_overlay_v1.png" id="2_jix8l"]
+[ext_resource type="Texture2D" uid="uid://8b5uu4sea05q" path="res://PNG_assets/OUT_OF_ORDER.png" id="3_jix8l"]
+[ext_resource type="Shader" uid="uid://c5xsbobp8nbbi" path="res://main.gdshader" id="6_nlkkf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qe12f"]
+shader = ExtResource("6_nlkkf")
+shader_parameter/intensity = 1.0
+shader_parameter/chroma_shift = 2.6970001281075
+shader_parameter/chroma_bleed = 0.0
+shader_parameter/saturation = 0.702000033345
+shader_parameter/tint = Color(1, 0.96, 0.9, 1)
+shader_parameter/line_wobble = 0.2950000140125
+shader_parameter/tracking_amount = 0.2350000111625
+shader_parameter/tracking_speed = 0.6
+shader_parameter/tracking_height = 0.08
+shader_parameter/head_switch_height = 0.094000004465
+shader_parameter/noise_amount = 0.2510000119225
+shader_parameter/static_lines = 0.250000011875
+shader_parameter/flicker = 0.12400000589
+
+[node name="MainMenu" type="Node2D" unique_id=1684184884]
+script = ExtResource("1_glbon")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1798728768]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_fu7sn")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1355375170]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VCR_effect" type="ColorRect" parent="." unique_id=153387330]
+material = SubResource("ShaderMaterial_qe12f")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -921.0
+offset_top = -502.0
+offset_right = 932.0
+offset_bottom = 513.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+mouse_behavior_recursive = 1
+
+[node name="Button" type="Button" parent="." unique_id=642092508]
+offset_left = -539.0
+offset_top = -42.0
+offset_right = 545.0
+offset_bottom = 62.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_06t4h")
+theme_override_font_sizes/font_size = 100
+text = "Play"
+
+[node name="TextureRect3" type="TextureRect" parent="." unique_id=293476820]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_jix8l")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=871100401]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -1002.0
+offset_top = -563.0
+offset_right = -127.0
+offset_bottom = -128.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_jix8l")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=767005985]
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

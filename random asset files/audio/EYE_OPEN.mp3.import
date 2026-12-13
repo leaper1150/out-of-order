@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bnvqpkk2hhmox"
+path="res://.godot/imported/EYE_OPEN.mp3-096e94effb4e935d8a01bf5709bd7ac8.mp3str"
+
+[deps]
+
+source_file="res://random asset files/audio/EYE_OPEN.mp3"
+dest_files=["res://.godot/imported/EYE_OPEN.mp3-096e94effb4e935d8a01bf5709bd7ac8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

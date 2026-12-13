@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bd5iqaielobqk"
+path="res://.godot/imported/guage_break.mp3-a00f763736f41f353327f5a35c1e039e.mp3str"
+
+[deps]
+
+source_file="res://random asset files/audio/guage_break.mp3"
+dest_files=["res://.godot/imported/guage_break.mp3-a00f763736f41f353327f5a35c1e039e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

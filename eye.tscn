@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://ceuvx6icf2qqu"]
+
+[ext_resource type="Script" uid="uid://cbqh2ebmrs5j8" path="res://eye.gd" id="1_kjel7"]
+[ext_resource type="Texture2D" uid="uid://dko4vm35lqhux" path="res://PNG_assets/eye_hit.png" id="2_cko43"]
+[ext_resource type="Texture2D" uid="uid://k87jgejqj212" path="res://PNG_assets/eye_closed.png" id="3_ppl4k"]
+[ext_resource type="Texture2D" uid="uid://bglf2ccledqx3" path="res://PNG_assets/eye_half_open.png" id="4_7elfo"]
+[ext_resource type="Texture2D" uid="uid://ddsiqrmxrqmnu" path="res://PNG_assets/eye_open.png" id="5_e4paf"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_13dyt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_cko43")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ppl4k")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ppl4k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_7elfo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_e4paf")
+}],
+"loop": 0,
+"name": &"open",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ry0uu"]
+size = Vector2(502, 168)
+
+[node name="eye" type="Area2D" unique_id=1710124229]
+script = ExtResource("1_kjel7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=813596292]
+position = Vector2(-1, 0)
+scale = Vector2(0.25, 0.25)
+sprite_frames = SubResource("SpriteFrames_13dyt")
+animation = &"hit"
+autoplay = "open"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1333064343]
+position = Vector2(-5, -2)
+shape = SubResource("RectangleShape2D_ry0uu")
+
+[node name="Timer" type="Timer" parent="." unique_id=1184486168]
+wait_time = 3.5
+one_shot = true
+autostart = true
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
