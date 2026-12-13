@@ -35,6 +35,14 @@ func _on_guage_button_pressed() -> void:
 		shake_strength = 25.0
 	else:
 		shake_strength = guage_level * 1.5
+	$fight_music.pitch_scale = 1.0 + ((guage_level - 1) * 0.05)
+	
+	if guage_level == 11:
+		shake_strength = 25.0
+		$guage_break.play()
+	else:
+		shake_strength = guage_level * 1.5
+		$guage_turn.play()
 
 
 func _on_spawn_time_timeout() -> void:
@@ -50,19 +58,34 @@ func _on_spawn_time_timeout() -> void:
 		_on_player_died()
 
 func _on_survival_timeout() -> void:
+	if is_game_over:
+		return
 	is_game_over = true
 	$spawn_time.stop()
+	$fight_music.stop()
 	shake_strength = 0.0
 	$Label.text = "YOU SHOULD LEAVE NOW"
+	
+	# Give the player 2 seconds to read the message
+	await get_tree().create_timer(2.0).timeout
+	
+	# Fade to black and return to the main menu
+	var tween = create_tween()
+	tween.tween_property($FadeRect, "modulate:a", 1.0, 1.5)
+	await tween.finished
+	
+	get_tree().change_scene_to_file("res://main_menu.tscn")
 	
 	
 func _on_player_died():
 	is_game_over = true
 	$glassBreaking.visible = true
+	$glass_break.play()
 	$spawn_time.stop()
 	$survival.stop()
 	shake_strength = 30.0
 	await get_tree().create_timer(1.0).timeout
+	$fight_music.stop()
 	
 	var tween = create_tween()
 	tween.tween_property($FadeRect, "modulate:a", 1.0, 1.5)

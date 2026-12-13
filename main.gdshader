@@ -1,5 +1,5 @@
 // Analog Horror VHS Shader Pack LITE - VHS tape effect (tracking, noise, chroma bleed)
-// (c) 2026 assetsmithpixels — MIT License (see LICENSE.txt)
+// (c) 2026 assetsmithpixels — MIT License (see LICENSE.txt) edited.
 shader_type canvas_item;
 
 uniform sampler2D screen_tex : hint_screen_texture, filter_linear, repeat_disable;
@@ -22,7 +22,9 @@ uniform float static_lines : hint_range(0.0, 1.0) = 0.25;
 uniform float flicker : hint_range(0.0, 0.3) = 0.04;
 
 float hash(vec2 p) {
-	return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+	p = fract(p * vec2(123.34, 456.21));
+	p += dot(p, p + 45.32);
+	return fract(p.x * p.y);
 }
 
 const vec3 LUMA = vec3(0.299, 0.587, 0.114);
@@ -32,8 +34,7 @@ void fragment() {
 	vec2 px = SCREEN_PIXEL_SIZE;
 	float t = TIME;
 	float line = floor(uv.y / px.y);
-	float frame = floor(t * 30.0);
-
+float frame = mod(floor(t * 30.0), 300.0);
 	// per-line horizontal wobble
 	float off = (hash(vec2(line * 0.07, frame)) - 0.5) * line_wobble * px.x;
 

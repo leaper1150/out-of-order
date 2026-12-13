@@ -15,12 +15,10 @@ func _process(delta: float) -> void:
 func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed and not is_hit:
 		is_hit = true
+		$eye_cushed.play()
 		$Timer.stop()
 		$AnimatedSprite2D.play("hit")
 
-func _on_timer_timeout() -> void:
-	if not is_hit:
-		killed_player.emit()
 
 func _on_animated_sprite_2d_animation_finished() -> void:
 	if is_hit:

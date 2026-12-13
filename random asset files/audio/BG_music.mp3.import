@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://lybrwy02ifm"
+path="res://.godot/imported/BG_music.mp3-a0c9ef190905926bc930a0dfbf45df2b.mp3str"
+
+[deps]
+
+source_file="res://random asset files/audio/BG_music.mp3"
+dest_files=["res://.godot/imported/BG_music.mp3-a0c9ef190905926bc930a0dfbf45df2b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

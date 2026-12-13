@@ -6,6 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://c3s1oc0pykjo" path="res://PNG_assets/background_overlay_v1.png" id="2_jix8l"]
 [ext_resource type="Texture2D" uid="uid://8b5uu4sea05q" path="res://PNG_assets/OUT_OF_ORDER.png" id="3_jix8l"]
 [ext_resource type="Shader" uid="uid://c5xsbobp8nbbi" path="res://main.gdshader" id="6_nlkkf"]
+[ext_resource type="AudioStream" uid="uid://0b3fugdbb60a" path="res://random asset files/audio/button_click.wav" id="7_qe12f"]
+[ext_resource type="AudioStream" uid="uid://dlihvuh8ybay4" path="res://random asset files/audio/game_startup.mp3" id="8_8qtwp"]
+[ext_resource type="AudioStream" uid="uid://uuytyjxosp0p" path="res://random asset files/audio/in_game_music.mp3" id="9_dy7ct"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qe12f"]
 shader = ExtResource("6_nlkkf")
@@ -97,5 +100,16 @@ expand_mode = 1
 stretch_mode = 4
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=767005985]
+
+[node name="button_click" type="AudioStreamPlayer2D" parent="." unique_id=290657500]
+stream = ExtResource("7_qe12f")
+
+[node name="startup" type="AudioStreamPlayer2D" parent="." unique_id=645241015]
+stream = ExtResource("8_8qtwp")
+autoplay = true
+
+[node name="menu_music" type="AudioStreamPlayer2D" parent="." unique_id=2132496244]
+stream = ExtResource("9_dy7ct")
+autoplay = true
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
