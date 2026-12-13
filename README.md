@@ -35,4 +35,5 @@ Contains VHS static/flicker, camera shake, and sudden audio cues.
 * **Game/Art** Leaper1150 
 * **Engine:** Godot 4.7
 * **VHS Shader:** *Analog Horror VHS Shader Pack LITE* by `assetsmithpixels` 
-* **Audio** Leaper1150 and royalty free music/sfx
+* **Audio** Leaper1150 and royalty free music/sfx (i honestly can't remember where I got them but I made sure they were royalty free)
+* **font** augiepixel by augiee :))))
